@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Pool Timer</string>
+    <!-- Set to a live URL (https://...) to load a remote site, or leave empty to use the bundled assets -->
+    <string name="remote_url"></string>
+</resources>
