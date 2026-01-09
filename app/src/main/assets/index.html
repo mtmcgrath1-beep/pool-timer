@@ -16,12 +16,15 @@
       <div class="time" id="display">00:00</div>
       <button id="start">Start</button>
       <button id="stop">Stop</button>
+      <div style="margin-top:8px; font-size:14px; color:#666">Native timer: <span id="native">stopped</span></div>
     </div>
 
     <script>
       let startTime = 0, timer = null;
       const display = document.getElementById('display');
+      const native = document.getElementById('native');
       const fmt = s => (s<10? '0'+s : s);
+
       document.getElementById('start').addEventListener('click', () => {
         if (timer) return;
         startTime = Date.now();
@@ -30,10 +33,22 @@
           const mm = Math.floor(diff / 60), ss = diff % 60;
           display.textContent = fmt(mm) + ':' + fmt(ss);
         }, 200);
+        // also start native timer (keeps counting in background)
+        if (window.Android && window.Android.startTimer) window.Android.startTimer();
+        native.textContent = 'running';
       });
+
       document.getElementById('stop').addEventListener('click', () => {
         clearInterval(timer); timer = null;
+        if (window.Android && window.Android.stopTimer) window.Android.stopTimer();
+        native.textContent = 'stopped';
       });
+
+      // receive native ticks (seconds elapsed)
+      window.onNativeTick = function(seconds) {
+        const mm = Math.floor(seconds/60), ss = seconds%60;
+        document.getElementById('native').textContent = fmt(mm) + ':' + fmt(ss);
+      }
     </script>
   </body>
 </html>

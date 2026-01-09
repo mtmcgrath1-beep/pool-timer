@@ -1,0 +1,5 @@
+<resources>
+    <style name="Theme.PoolTimer" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:windowBackground">@drawable/launch_background</item>
+    </style>
+</resources>
